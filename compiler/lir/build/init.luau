@@ -369,7 +369,7 @@ local function build_event_on(
 			const queue_size = block:store(size_field)
 			block:if_single(condition.greater_than(queue_size, constant.zero), function(block: Builder)
 				local columns = block:store(projection.index(queue, constant.from_value("columns")))
-				const n_columns = (if event.data then #event.data else 0) + 1 -- player
+				const n_columns = #data_parameters
 
 				block:for_numeric(queue_size, function(block: Builder, row)
 					local values = table.create<<any>>(n_columns)
